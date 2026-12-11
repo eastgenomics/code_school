@@ -44,6 +44,7 @@ print_chart() {
   local entry year n_samples bar_length bar
 
   for entry in "$@"; do
+    # Shell Parameter Expansion with pattern matching *: keep anything before the first colon
     if (( ${entry#*:} > peak )); then
       peak="${entry#*:}"
     fi
@@ -51,10 +52,12 @@ print_chart() {
 
   echo "Samples by year"
   for entry in "$@"; do
+    # Shell Parameter Expansion with pattern matching %%:*: keep anything after the first colon
     year="${entry%%:*}"
     n_samples="${entry#*:}"
     bar_length=$(( (BAR_WIDTH * n_samples + peak / 2) / peak ))
     (( bar_length > 0 )) || bar_length=1
+    # Transform a string of spaces into a string of hashes, e.g. "     " -> "#####"
     printf -v bar '%*s' "${bar_length}" ''
     printf '  %s  %-*s  %s\n' "${year}" "${BAR_WIDTH}" "${bar// /#}" \
       "${n_samples}"
