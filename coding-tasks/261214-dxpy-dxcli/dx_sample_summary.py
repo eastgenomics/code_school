@@ -53,7 +53,12 @@ def count_samples():
         describe={"fields": {"name": True}},
     )
     names = (item["describe"]["name"] for item in files)
-    return len({s for name in names for s in get_sample_names(name)})
+    samples = {
+        sample
+        for name in names
+        for sample in get_sample_names(name)
+    }
+    return len(samples)
 
 
 def format_summary(n_projects, n_samples):

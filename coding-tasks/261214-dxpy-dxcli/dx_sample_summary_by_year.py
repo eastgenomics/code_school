@@ -33,7 +33,12 @@ def count_samples_for_year(year):
         describe={"fields": {"name": True}},
     )
     names = (item["describe"]["name"] for item in files)
-    return len({s for name in names for s in get_sample_names(name)})
+    samples = {
+        sample
+        for name in names
+        for sample in get_sample_names(name)
+    }
+    return len(samples)
 
 
 def format_by_year(samples_by_year):
